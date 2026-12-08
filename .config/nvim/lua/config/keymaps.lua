@@ -12,14 +12,16 @@ vim.keymap.set("n", "<C-x>", function()
   vim.cmd("botright 15new")
   local buf = vim.api.nvim_get_current_buf()
   vim.bo[buf].bufhidden = "wipe"
-  local job = vim.fn.jobstart({ vim.fn.expand("~/.local/scripts/rex-sessionizer") }, {
+  local job = vim.fn.jobstart({
+    vim.fn.expand("~/.local/scripts/rex-sessionizer"),
+  }, {
     term = true,
     on_exit = function(_, code)
       vim.schedule(function()
         if not vim.api.nvim_buf_is_valid(buf) then
           return
         end
-        if code == 0 then
+        if code == 0 or code == 130 then
           if vim.api.nvim_get_current_buf() == buf then
             vim.cmd("stopinsert")
           end
