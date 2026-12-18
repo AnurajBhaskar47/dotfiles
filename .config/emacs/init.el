@@ -5,9 +5,13 @@
  ;; If there is more than one, they won't work right.
  '(custom-enabled-themes '(gruber-darker))
  '(custom-safe-themes
-   '("e13beeb34b932f309fb2c360a04a460821ca99fe58f69e65557d6c1b10ba18c7"
-     default))
- '(package-selected-packages nil))
+   '("01a9797244146bbae39b18ef37e6f2ca5bebded90d9fe3a2f342a9e863aaa4fd"
+	 "e13beeb34b932f309fb2c360a04a460821ca99fe58f69e65557d6c1b10ba18c7"
+	 default))
+ '(package-selected-packages
+   '(cape consult corfu evil-collection evil-mc flycheck go-mode
+		  gruber-darker-theme lsp-java lsp-pyright lsp-ui marginalia
+		  orderless python-mode vertico)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -28,6 +32,12 @@
   (package-install 'use-package))
 (require 'use-package)
 (setq use-package-always-ensure t)
+
+;; --- theme ---
+(use-package gruber-darker-theme
+  :ensure t
+  :config
+  (load-theme 'gruber-darker t))
 
 ;; --- core UX ---
 (setq make-backup-files nil)
@@ -53,7 +63,17 @@
 (use-package evil-collection
   :after evil
   :config
+  (setq evil-collection-mode-list (remq 'evil-mc evil-collection-mode-list))
   (evil-collection-init))
+(use-package evil-mc
+  :ensure t
+  :after evil
+  :config
+  (global-evil-mc-mode 1)
+  ;; optional: make visual-mode I/A create cursors on every selected line
+  (evil-define-key 'visual evil-mc-key-map
+    "A" #'evil-mc-make-cursor-in-visual-selection-end
+    "I" #'evil-mc-make-cursor-in-visual-selection-beg))
 
 ;; --- completion stack ---
 (use-package vertico
