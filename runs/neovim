@@ -13,8 +13,8 @@ to=$HOME/.local/share
 # to=$HOME/Downloads/share
 
 pushd $to > /dev/null
-wget https://github.com/neovim/neovim/releases/download/v0.11.0/nvim-linux-x86_64.tar.gz 
-tar xzf nvim-linux-x86_64.tar.gz 
-rm nvim-linux-x86_64.tar.gz 
+wget https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
+tar xzf nvim-linux-x86_64.tar.gz
+rm nvim-linux-x86_64.tar.gz
 ln -s $to/nvim-linux-x86_64/bin/nvim $(dirname $to)/bin/nvim
 popd > /dev/null
